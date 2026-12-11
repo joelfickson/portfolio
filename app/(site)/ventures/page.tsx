@@ -1,5 +1,5 @@
 import { type Venture, VentureGrid } from "@/components/venture-grid";
-import { client } from "@/sanity/lib/client";
+import { fetchSanityList } from "@/sanity/lib/fetch";
 import { VENTURES_QUERY } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function VenturesPage() {
-  const ventures = await client.fetch<Venture[]>(VENTURES_QUERY);
+  const ventures = await fetchSanityList<Venture>(VENTURES_QUERY);
 
   return (
     <div className="shell">

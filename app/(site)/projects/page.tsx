@@ -1,5 +1,5 @@
 import { PageHeader } from "@/components/page-header";
-import { client } from "@/sanity/lib/client";
+import { fetchSanityList } from "@/sanity/lib/fetch";
 import { PROJECTS_QUERY } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 
@@ -23,7 +23,7 @@ type Project = {
 };
 
 export default async function ProjectsPage() {
-  const projects = await client.fetch<Project[]>(PROJECTS_QUERY);
+  const projects = await fetchSanityList<Project>(PROJECTS_QUERY);
 
   return (
     <div className="shell">

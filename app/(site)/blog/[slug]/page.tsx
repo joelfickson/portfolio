@@ -2,7 +2,7 @@ import { ArticleToc } from "@/components/article-toc";
 import { PortableText } from "@/components/portable-text";
 import { blockText, collectCitations, collectHeadings } from "@/lib/citations";
 import { hostname, monthYear, readingMinutes, slugify } from "@/lib/format";
-import { client } from "@/sanity/lib/client";
+import { fetchSanity, fetchSanityList } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
 import { ADJACENT_POSTS_QUERY, POSTS_QUERY, POST_QUERY } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
@@ -21,13 +21,13 @@ const columns =
   "grid grid-cols-1 gap-x-12 md:grid-cols-[180px_minmax(0,640px)] min-[1180px]:grid-cols-[180px_minmax(0,640px)_200px]";
 
 export async function generateStaticParams() {
-  const posts = await client.fetch(POSTS_QUERY);
+  const posts = await fetchSanityList<any>(POSTS_QUERY);
   return posts.map((post: any) => ({ slug: post.slug.current }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = await client.fetch(POST_QUERY, { slug });
+  const post = await fetchSanity<any>(POST_QUERY, { slug });
   if (!post) return { title: "Post Not Found" };
   const description = post.excerpt || `${post.title} by Joel Fickson Ngozo`;
   const images = post.mainImage?.asset
@@ -58,11 +58,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = await client.fetch(POST_QUERY, { slug });
+  const post = await fetchSanity<any>(POST_QUERY, { slug });
   if (!post) notFound();
 
   const adjacent = post.publishedAt
-    ? await client.fetch(ADJACENT_POSTS_QUERY, { publishedAt: post.publishedAt })
+    ? ((await fetchSanity<any>(ADJACENT_POSTS_QUERY, { publishedAt: post.publishedAt })) ?? {
+        previous: null,
+        next: null,
+      })
     : { previous: null, next: null };
   const body: any[] = post.body ?? [];
   const content =

@@ -6,8 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "biome check .",
-    "lint:fix": "biome check --write .",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
     "format": "biome format --write ."
   },
   "dependencies": {
@@ -28,6 +28,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "oxlint": "^1.97.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

@@ -2,7 +2,7 @@ import { PageHeader } from "@/components/page-header";
 import { type WritingItem, WritingList } from "@/components/writing-list";
 import { monthYear, readingMinutes } from "@/lib/format";
 import { staticPosts } from "@/lib/static-posts";
-import { client } from "@/sanity/lib/client";
+import { fetchSanityList } from "@/sanity/lib/fetch";
 import { POSTS_QUERY } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const posts = await client.fetch(POSTS_QUERY);
+  const posts = await fetchSanityList<any>(POSTS_QUERY);
   const dated: { publishedAt: string; item: WritingItem }[] = [
     ...posts.map((p: any) => ({
       publishedAt: p.publishedAt,

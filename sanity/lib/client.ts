@@ -1,9 +1,9 @@
 import { createClient } from "next-sanity";
-import { projectId, dataset, apiVersion } from "../env";
+import { apiVersion, dataset, projectId } from "../env";
 
 export const client = createClient({
-  projectId,
-  dataset,
+  projectId: projectId || "missing-project-id",
+  dataset: dataset || "missing-dataset",
   apiVersion,
   useCdn: false,
   stega: { studioUrl: "/studio" },
