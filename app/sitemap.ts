@@ -1,11 +1,11 @@
-import { client } from "@/sanity/lib/client";
+import { fetchSanityList } from "@/sanity/lib/fetch";
 import { POSTS_QUERY } from "@/sanity/lib/queries";
 import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://joelfickson.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await client.fetch(POSTS_QUERY);
+  const posts = await fetchSanityList<any>(POSTS_QUERY);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: BASE_URL, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },

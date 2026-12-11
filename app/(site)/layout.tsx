@@ -2,21 +2,7 @@ import { Footer } from "@/components/footer";
 import { Navigation } from "@/components/navigation";
 import { ThemeProvider } from "@/components/theme-provider";
 import type { Metadata } from "next";
-import { Instrument_Sans, Literata } from "next/font/google";
 import "../globals.css";
-
-const literata = Literata({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-literata",
-  display: "swap",
-});
-
-const instrument = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument",
-  display: "swap",
-});
 
 const description =
   "Engineer and founder. Developer Success Engineer at Vercel and founder of Chia, Kazuni, Sekuire, Vwaza and Luwawa. From Malawi, living in Berlin.";
@@ -65,7 +51,13 @@ export default function SiteLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${literata.variable} ${instrument.variable} bg-bg font-serif text-ink antialiased`}
+        className="bg-bg font-serif text-ink antialiased"
+        style={{
+          ["--font-literata" as string]:
+            '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif',
+          ["--font-instrument" as string]:
+            'Inter, "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif',
+        }}
       >
         <script
           type="application/ld+json"

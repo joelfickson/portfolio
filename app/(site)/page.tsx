@@ -2,7 +2,7 @@ import { SectionHead } from "@/components/section-head";
 import { type Venture, VentureGrid } from "@/components/venture-grid";
 import { experience, stack, yearRange } from "@/lib/experience";
 import { monthYear, readingMinutes } from "@/lib/format";
-import { client } from "@/sanity/lib/client";
+import { fetchSanityList } from "@/sanity/lib/fetch";
 import { POSTS_QUERY, VENTURES_QUERY } from "@/sanity/lib/queries";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const [posts, ventures] = await Promise.all([
-    client.fetch(POSTS_QUERY),
-    client.fetch<Venture[]>(VENTURES_QUERY),
+    fetchSanityList<any>(POSTS_QUERY),
+    fetchSanityList<Venture>(VENTURES_QUERY),
   ]);
   const [lead, ...recent] = posts;
   const current = experience[0];
